@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d0d1a">
+  <title>Redirecting | ManRose</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0d0d1a;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    h1 span {
+      color: #b78aff;
+    }
+
+    p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 25px;
+      border-radius: 12px;
+      background: #a879ff;
+      color: #100c1c;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Man<span>Rose</span></h1>
+    <p id="message">Opening your ManRose link...</p>
+    <a id="homeLink" href="https://manrose.in/" hidden>
+      Visit ManRose
+    </a>
+  </main>
+
+  <script>
+    (() => {
+      const path = window.location.pathname;
+      const postMatch = path.match(/^\/post\/([^/]+)\/?$/);
+      const profileMatch = path.match(/^\/profile\/([^/]+)\/?$/);
+
+      let destination = null;
+
+      if (postMatch) {
+        destination =
+          "https://share.manrose.in/post/" +
+          encodeURIComponent(decodeURIComponent(postMatch[1]));
+      } else if (profileMatch) {
+        destination =
+          "https://share.manrose.in/profile/" +
+          encodeURIComponent(decodeURIComponent(profileMatch[1]));
+      }
+
+      if (destination) {
+        window.location.replace(destination);
+      } else {
+        document.getElementById("message").textContent =
+          "This page could not be found.";
+        document.getElementById("homeLink").hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
