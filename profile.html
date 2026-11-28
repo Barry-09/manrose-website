@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Profile on ManRose</title>
+  <meta name="description" content="Discover this creator on ManRose.">
+  <meta name="theme-color" content="#0d0d1a">
+
+  <link rel="icon" href="./images/manrose-icons.jpeg">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0d1a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .page {
+      width: min(92%, 560px);
+      margin: 55px auto;
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 35px;
+    }
+
+    .brand span {
+      color: #b78aff;
+    }
+
+    .profile-card {
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #292943;
+      border: 3px solid #a879ff;
+      margin-bottom: 18px;
+    }
+
+    .fullname {
+      font-size: 23px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .username {
+      color: #b78aff;
+      margin-top: 7px;
+    }
+
+    .verified {
+      color: #a879ff;
+      margin-left: 5px;
+    }
+
+    .bio {
+      color: #ccc;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 20px 0;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 42px;
+      padding: 20px 0;
+      border-top: 1px solid #34344a;
+      border-bottom: 1px solid #34344a;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 21px;
+    }
+
+    .stat span {
+      display: block;
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .actions a,
+    .actions button {
+      flex: 1;
+      padding: 14px 10px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .open-app {
+      background: #a879ff;
+      color: #100c1c;
+    }
+
+    .copy-link {
+      background: #292943;
+      color: white;
+    }
+
+    .status {
+      text-align: center;
+      color: #aaa;
+      padding: 35px 10px;
+    }
+
+    .error {
+      color: #ff9999;
+    }
+
+    @media(max-width: 420px) {
+      .actions {
+        flex-direction: column;
+      }
+
+      .stats {
+        gap: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <div class="brand">Man<span>Rose</span></div>
+
+    <section class="profile-card" id="profileCard" hidden>
+      <img class="avatar" id="avatar" alt="Profile picture">
+
+      <div class="fullname" id="fullName"></div>
+
+      <div class="username">
+        <span id="username"></span>
+        <span class="verified" id="verified" hidden>✓</span>
+      </div>
+
+      <p class="bio" id="bio"></p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="followers">0</strong>
+          <span>Followers</span>
+        </div>
+
+        <div class="stat">
+          <strong id="following">0</strong>
+          <span>Following</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="open-app" href="https://manrose.in/">
+          Open ManRose
+        </a>
+
+        <button class="copy-link" id="copyButton" type="button">
+          Copy profile link
+        </button>
+      </div>
+    </section>
+
+    <div class="status" id="status">Loading profile...</div>
+  </main>
+
+  <script>
+    (() => {
+      const API =
+        "https://manrose-backend-docker-test.onrender.com";
+
+      const params = new URLSearchParams(location.search);
+
+      const username = (
+        params.get("username") || ""
+      ).replace(/^@/, "").trim();
+
+      const status = document.getElementById("status");
+      const card = document.getElementById("profileCard");
+
+      if (!username) {
+        status.textContent = "Profile link is invalid.";
+        status.classList.add("error");
+        return;
+      }
+
+      async function loadProfile() {
+        try {
+          const response = await fetch(
+            `${API}/api/share/profile/${encodeURIComponent(username)}`
+          );
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success || !data.profile) {
+            throw new Error("Profile unavailable");
+          }
+
+          const profile = data.profile;
+
+          document.title =
+            `${profile.fullName || profile.username} on ManRose`;
+
+          document.getElementById("fullName").textContent =
+            profile.fullName || profile.username;
+
+          document.getElementById("username").textContent =
+            "@" + profile.username;
+
+          document.getElementById("bio").textContent =
+            profile.bio || "";
+
+          document.getElementById("followers").textContent =
+            profile.followersCount ?? 0;
+
+          document.getElementById("following").textContent =
+            profile.followingCount ?? 0;
+
+          document.getElementById("verified").hidden =
+            profile.verified !== true;
+
+          const avatar = document.getElementById("avatar");
+
+          if (profile.profileImage &&
+              /^https?:\/\//i.test(profile.profileImage)) {
+            avatar.src = profile.profileImage;
+          } else {
+            avatar.hidden = true;
+          }
+
+          card.hidden = false;
+          status.hidden = true;
+
+        } catch (error) {
+          console.error("ManRose profile:", error);
+          status.textContent =
+            "This profile is unavailable or could not be loaded.";
+          status.classList.add("error");
+        }
+      }
+
+      document.getElementById("copyButton")
+        .addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            document.getElementById("copyButton").textContent =
+              "Copied!";
+          } catch (error) {
+            console.error("Copy failed:", error);
+          }
+        });
+
+      loadProfile();
+    })();
+  </script>
+</body>
+</html>
