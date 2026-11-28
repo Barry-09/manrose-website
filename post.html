@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Post on ManRose</title>
+  <meta name="description" content="View this post on ManRose.">
+  <meta name="theme-color" content="#0d0d1a">
+
+  <link rel="icon" href="./images/manrose-icons.jpeg">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0d0d1a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .share-page {
+      width: min(92%, 560px);
+      margin: 55px auto;
+    }
+
+    .share-brand {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 35px;
+    }
+
+    .share-brand span {
+      color: #b78aff;
+    }
+
+    .share-card {
+      overflow: hidden;
+      background: #1a1a2e;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 20px;
+    }
+
+    .post-media {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      background: #080811;
+      display: block;
+    }
+
+    .post-info {
+      padding: 22px;
+    }
+
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #292943;
+    }
+
+    .username {
+      font-weight: 700;
+    }
+
+    .fullname {
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .caption {
+      color: #eee;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 20px 0;
+    }
+
+    .share-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .share-actions a,
+    .share-actions button {
+      flex: 1;
+      padding: 14px 10px;
+      border: 0;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .open-app {
+      background: #a879ff;
+      color: #100c1c;
+    }
+
+    .copy-link {
+      background: #292943;
+      color: white;
+    }
+
+    .status {
+      text-align: center;
+      color: #aaa;
+      padding: 35px 10px;
+    }
+
+    .error {
+      color: #ff9999;
+    }
+
+    @media(max-width: 480px) {
+      .share-page {
+        margin: 30px auto;
+      }
+      .share-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="share-page">
+    <div class="share-brand">Man<span>Rose</span></div>
+
+    <section class="share-card" id="shareCard" hidden>
+      <img class="post-media" id="postMedia" alt="Shared ManRose post" hidden>
+
+      <div class="post-info">
+        <div class="author">
+          <img class="avatar" id="authorAvatar" alt="">
+          <div>
+            <div class="username" id="authorUsername"></div>
+            <div class="fullname" id="authorName"></div>
+          </div>
+        </div>
+
+        <p class="caption" id="postCaption"></p>
+
+        <div class="share-actions">
+          <a class="open-app" href="https://manrose.in/">Open ManRose</a>
+          <button class="copy-link" id="copyButton" type="button">Copy link</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="status" id="status">Loading post...</div>
+  </main>
+
+  <script>
+    (() => {
+      const API = "https://manrose-backend-docker-test.onrender.com";
+      const params = new URLSearchParams(location.search);
+      const postId = params.get("id");
+
+      const status = document.getElementById("status");
+      const card = document.getElementById("shareCard");
+
+      if (!postId) {
+        status.textContent = "Post link is invalid.";
+        status.classList.add("error");
+        return;
+      }
+
+      async function loadPost() {
+        try {
+          const response = await fetch(
+            `${API}/api/share/post/${encodeURIComponent(postId)}`
+          );
+
+          const data = await response.json();
+
+          if (!response.ok || !data.success || !data.post) {
+            throw new Error("Post unavailable");
+          }
+
+          const post = data.post;
+          const author = data.author || {};
+
+          document.title = `${author.username || "Post"} on ManRose`;
+
+          document.getElementById("authorUsername").textContent =
+            author.username ? "@" + author.username : "ManRose user";
+
+          document.getElementById("authorName").textContent =
+            author.fullName || "";
+
+          document.getElementById("postCaption").textContent =
+            post.caption || "";
+
+          const avatar = document.getElementById("authorAvatar");
+
+          if (author.profileImage) {
+            avatar.src = author.profileImage;
+          } else {
+            avatar.hidden = true;
+          }
+
+          const media = document.getElementById("postMedia");
+          const mediaUrl = post.thumbnailUrl || post.mediaUrl;
+
+          if (mediaUrl && /^https?:\/\//i.test(mediaUrl)) {
+            media.src = mediaUrl;
+            media.hidden = false;
+          }
+
+          card.hidden = false;
+          status.hidden = true;
+        } catch (error) {
+          console.error("ManRose share page:", error);
+          status.textContent =
+            "This post is unavailable or could not be loaded.";
+          status.classList.add("error");
+        }
+      }
+
+      document.getElementById("copyButton").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          document.getElementById("copyButton").textContent = "Copied!";
+        } catch (error) {
+          console.error("Copy failed:", error);
+        }
+      });
+
+      loadPost();
+    })();
+  </script>
+</body>
+</html>
