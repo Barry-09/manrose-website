@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.manrose.app",
+      "sha256_cert_fingerprints": [
+        "7D:AF:F2:DB:35:95:03:8C:EF:A4:AC:8F:F4:92:08:A4:58:0C:28:F9:D1:53:BF:00:35:68:0C:78:CB:75:7E:67"
+      ]
+    }
+  }
+]
