@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://barry-09.github.io/manrose-website/sitemap.xml
+Sitemap: https://manrose.in/sitemap.xml
