@@ -1,20 +1,21 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://barry-09.github.io/manrose-website/</loc>
+    <loc>https://manrose.in/</loc>
   </url>
 
   <url>
-    <loc>https://barry-09.github.io/manrose-website/privacy.html</loc>
+    <loc>https://manrose.in/privacy.html</loc>
   </url>
 
   <url>
-    <loc>https://barry-09.github.io/manrose-website/terms.html</loc>
+    <loc>https://manrose.in/terms.html</loc>
   </url>
 
   <url>
-    <loc>https://barry-09.github.io/manrose-website/contact.html</loc>
+    <loc>https://manrose.in/contact.html</loc>
   </url>
 
 </urlset>
