@@ -1,267 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Account — ManRose</title>
-
-    <meta
-        name="description"
-        content="Learn how to request deletion of your ManRose account and associated data."
-    >
-
-    <meta
-        name="robots"
-        content="index,follow"
-    >
-
-    <link
-        rel="icon"
-        type="image/jpeg"
-        href="./images/manrose-icons.jpeg"
-    >
-
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
+    <meta name="description" content="Learn how to delete your ManRose account and understand what account data is removed or may need separate review.">
+    <link rel="canonical" href="https://manrose.in/delete-account.html">
+    <meta name="robots" content="index,follow">
+    <link rel="icon" type="image/jpeg" href="./images/manrose-icons.jpeg">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
     <header class="navbar">
-
-        <a
-            href="index.html"
-            class="brand"
-        >
-            Man<span>Rose</span>
-        </a>
-
+        <a href="index.html" class="brand">Man<span>Rose</span></a>
         <nav class="nav-links">
-
-            <a href="index.html#features">
-                Features
-            </a>
-
-            <a href="index.html#leaderboard">
-                Leaderboard
-            </a>
-
-            <a href="index.html#about">
-                About
-            </a>
-
-            <a href="index.html#download">
-                Download
-            </a>
-
+            <a href="index.html#features">Features</a>
+            <a href="index.html#leaderboard">Leaderboard</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#download">Download</a>
         </nav>
-
-        <a
-            href="index.html"
-            class="secondary-button"
-        >
-            Back to ManRose
-        </a>
-
+        <a href="index.html" class="secondary-button">Back to ManRose</a>
     </header>
 
     <main>
-
         <section class="about-section">
-
-            <div class="section-label">
-                MANROSE
-            </div>
-
+            <div class="section-label">MANROSE</div>
             <div class="policy-content">
-
-                <h1>
-                    Delete Your ManRose Account
-                </h1>
-
+                <h1>Delete Your ManRose Account</h1>
                 <p>
-                    You can request deletion of your ManRose account and
-                    associated personal data without reinstalling the app.
-                    Read the information below and use the email link to
-                    submit your request.
+                    You can delete your ManRose account from inside the app.
+                    The steps below explain how to submit the request, what the
+                    in-app process removes, and what may remain or need separate review.
                 </p>
 
-                <h2>
-                    1. Submit an Account Deletion Request
-                </h2>
-
+                <h2>1. Delete Your Account in the App</h2>
+                <ol>
+                    <li>Sign in to the ManRose account you want to delete.</li>
+                    <li>Open <strong>Settings → Delete Account</strong>.</li>
+                    <li>Read the confirmation message and confirm that you want to continue.</li>
+                    <li>Complete any recent sign-in check shown by the app. For security, you may be asked to sign in again before retrying the deletion.</li>
+                </ol>
                 <p>
-                    Send your request from the email address registered
-                    with your ManRose account. Include your ManRose username
-                    and the registered email address so that we can identify
-                    the account and verify that you control it.
+                    ManRose sends an authenticated deletion request to its backend.
+                    The Firebase Authentication account is deleted only after the
+                    supported account-data cleanup has completed successfully.
+                    Account deletion is permanent; a deleted account cannot be restored.
                 </p>
 
+                <h2>2. Information Removed by the In-App Process</h2>
                 <p>
-                    <a
-                        class="secondary-button"
-                        href="mailto:manrose1102@gmail.com?subject=ManRose%20Account%20Deletion%20Request&amp;body=Hello%20ManRose%20Support%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20deletion%20of%20my%20ManRose%20account%20and%20associated%20personal%20data.%0D%0A%0D%0AManRose%20username%3A%20%0D%0ARegistered%20email%3A%20%0D%0A%0D%0AI%20understand%20that%20ManRose%20may%20need%20to%20verify%20my%20request.%0D%0A%0D%0AThank%20you."
-                    >
-                        Request Account Deletion by Email
+                    The deletion workflow is designed to remove the Firebase
+                    Authentication account, the ManRose profile and its nested
+                    profile data, username records, owned posts and stories,
+                    supported user-authored comment and message records, blocks,
+                    notifications, account-related support and report records,
+                    and device-account associations. It also removes the account's
+                    references from other users' follower and following lists.
+                </p>
+                <p>
+                    Supported Bunny Storage and Bunny Stream video assets and
+                    their associated metadata are included in the cleanup.
+                    Original Audio records that need to remain available may be
+                    retained with the deleted creator's identity removed.
+                </p>
+
+                <h2>3. Information That May Need Separate Review</h2>
+                <p>
+                    The current in-app deletion workflow does not automatically
+                    purge every file held by every third-party provider.
+                    In particular, Cloudinary-hosted photographs, profile images
+                    or thumbnails are not currently covered by the account-deletion
+                    backend cleanup. Some service, administrative audit or security
+                    records may also be retained or anonymized where reasonably
+                    necessary for legal compliance, security, abuse prevention,
+                    dispute resolution or protection of other users.
+                </p>
+                <p>
+                    Backups and restricted logs may remain temporarily before
+                    their normal retention cycle. Other users may also have
+                    independently saved, copied, screenshotted or recorded content
+                    that you shared with them. ManRose cannot remove copies held
+                    outside its services.
+                </p>
+
+                <h2>4. Request Help With Remaining Data</h2>
+                <p>
+                    To ask ManRose to review a Cloudinary-hosted image or other
+                    account-related data that you believe was not covered by the
+                    in-app deletion process, contact us from the email address
+                    registered to your account. Include your ManRose username,
+                    registered email address and, where relevant, the content
+                    link or asset identifier.
+                </p>
+                <p>
+                    <a class="secondary-button"
+                       href="mailto:manrose1102@gmail.com?subject=ManRose%20Account%20Deletion%20-%20Additional%20Data%20Review&amp;body=Hello%20ManRose%20Support%2C%0D%0A%0D%0AI%20have%20used%20the%20in-app%20account%20deletion%20process%20and%20would%20like%20to%20request%20a%20review%20of%20additional%20account-related%20data.%0D%0A%0D%0AManRose%20username%3A%20%0D%0ARegistered%20email%3A%20%0D%0ARelevant%20content%20link%20or%20asset%20ID%3A%20%0D%0A%0D%0AThank%20you.">
+                        Contact Support About Remaining Data
                     </a>
                 </p>
-
                 <p>
-                    The link opens your email application with a deletion
-                    request draft. Review the message, add your ManRose
-                    username and registered email address, and send it.
-                    The request is not submitted until you send the email.
+                    Sending an email is a separate support request; it is not
+                    required to start the in-app account deletion process.
+                    We may ask for reasonable information to verify that you
+                    control the account.
                 </p>
 
-                <h2>
-                    2. What Happens After You Submit a Request?
-                </h2>
-
-                <ol>
-                    <li>
-                        <strong>Request verification:</strong>
-                        We may verify that the request came from the account
-                        owner. We may contact you if additional information
-                        is reasonably needed.
-                    </li>
-                    <li>
-                        <strong>Request review:</strong>
-                        We review the account and the information associated
-                        with it to determine the deletion steps that apply.
-                    </li>
-                    <li>
-                        <strong>Deletion and response:</strong>
-                        We process the request in accordance with applicable
-                        law and the retention exceptions described in the
-                        ManRose Privacy Policy. We may contact you about the
-                        outcome or any information that must be retained.
-                    </li>
-                </ol>
-
-                <h2>
-                    3. Information That May Be Associated With Your Account
-                </h2>
-
-                <p>
-                    Depending on the features you used, account-related
-                    information may include your profile and authentication
-                    records, posts, reels, stories, comments, interactions,
-                    messages, watch history, collections, notification and
-                    device records, and media stored with service providers.
-                </p>
-
-                <p>
-                    The current in-app deletion action removes the Firebase
-                    Authentication account and the primary user profile
-                    document. It does not currently guarantee automatic
-                    removal of every related post, story, message,
-                    subcollection, device or security record, or media file
-                    held by a third-party provider. Use the email request
-                    above to request review of the account and associated
-                    data beyond that in-app action.
-                </p>
-
-                <h2>
-                    4. Information That May Be Retained
-                </h2>
-
-                <p>
-                    Certain limited information may need to be retained
-                    where required by law or reasonably necessary for
-                    security, fraud prevention, abuse investigations,
-                    dispute resolution, or the protection of other users.
-                    Information may also remain temporarily in backups or
-                    restricted logs before those systems cycle or are
-                    updated. Any applicable retention is handled in line
-                    with the ManRose Privacy Policy and applicable law.
-                </p>
-
-                <p>
-                    Other users may have independently saved, copied,
-                    screenshotted, or recorded content that you shared with
-                    them. Deleting your account cannot remove copies held
-                    outside ManRose or retrieve content saved by other users.
-                </p>
-
-                <h2>
-                    5. Important Security Information
-                </h2>
-
+                <h2>5. Important Security Information</h2>
                 <p>
                     Never include your password, one-time password (OTP),
-                    authentication code, or payment details in a deletion
-                    request. ManRose will not ask you to send your password
-                    or OTP by email.
+                    authentication code or payment details in an email.
+                    ManRose will not ask you to send your password or OTP.
                 </p>
 
-                <h2>
-                    6. Contact and Related Policy
-                </h2>
-
+                <h2>6. Privacy Policy and Contact</h2>
                 <p>
-                    For account deletion requests or questions, contact
-                    <a href="mailto:manrose1102@gmail.com">
-                        manrose1102@gmail.com
-                    </a>.
+                    Read the <a href="privacy.html">ManRose Privacy Policy</a>
+                    for more information about data collection, use, sharing,
+                    retention and deletion.
                 </p>
-
                 <p>
-                    Read the
-                    <a href="privacy.html">
-                        ManRose Privacy Policy
-                    </a>
-                    for more information about data collection, use,
-                    sharing, retention, and deletion.
+                    For account deletion questions or privacy requests, contact
+                    <a href="mailto:manrose1102@gmail.com">manrose1102@gmail.com</a>.
                 </p>
-
-                <p>
-                    <strong>Last Updated:</strong> 5 December 2026
-                </p>
-
+                <p><strong>Last Updated:</strong> 5 December 2026</p>
             </div>
-
         </section>
-
     </main>
 
     <footer class="footer">
-
-        <div class="footer-brand">
-            Man<span>Rose</span>
-        </div>
-
+        <div class="footer-brand">Man<span>Rose</span></div>
         <div class="footer-links">
-
-            <a href="privacy.html">
-                Privacy Policy
-            </a>
-
-            <a href="terms.html">
-                Terms
-            </a>
-
-            <a href="contact.html">
-                Contact
-            </a>
-
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms</a>
+            <a href="contact.html">Contact</a>
+            <a href="delete-account.html">Delete Account</a>
         </div>
-
-        <div class="copyright">
-            © 2026 ManRose
-        </div>
-
+        <div class="copyright">© 2026 ManRose</div>
     </footer>
-
 </body>
-
 </html>
