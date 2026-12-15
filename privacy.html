@@ -88,7 +88,7 @@
 <p>ManRose is operated by an independent developer. This Policy should be read with the ManRose Terms of Service and other notices displayed in the Service.</p>
 <hr />
 <h2>1. Scope</h2>
-<p>This Policy applies when you create or use an account, manage a profile, publish or interact with posts, reels, stories, comments or replies, follow users, use messaging, receive notifications, use location-related features, contact support, or otherwise use the Service.</p>
+<p>This Policy applies when you create or use an account, manage a profile, publish or interact with posts, Mints, stories, comments or replies, follow users, use messaging, receive notifications, use location-related features, contact support, or otherwise use the Service.</p>
 <p>Third-party services that you access independently are governed by their own privacy policies and terms.</p>
 <hr />
 <h2>2. Information We Collect</h2>
@@ -110,7 +110,8 @@
 <li>Public/private account choices and visibility settings.</li>
 </ul>
 <h3>2.3 User-Generated Content and Media</h3>
-<p>You may provide or publish photographs, videos, reels, stories, captions, hashtags, thumbnails, profile images, text overlays, selected music information, location labels, comments, replies and other content. Content may include metadata such as upload time, media type, dimensions, storage identifiers and the account that uploaded it.</p>
+<p>You may provide or publish photographs, videos, Mints, stories, captions, hashtags, thumbnails, profile images, text overlays, selected music information, location labels, comments, replies and other content. Content may include metadata such as upload time, media type, dimensions, storage identifiers and the account that uploaded it.</p>
+<p>For supported video-upload features, ManRose may process the audio track of a video, extract it as a separate audio file and store that file with the related media in Bunny Storage. This supports audio playback and related in-app audio features. The extracted audio remains associated with the relevant content and is subject to the retention and deletion practices described in this Policy.</p>
 <p>Content you publish may be visible to other users according to your account settings, the audience selected for that content and the Service's features. Other users may copy, capture or share content that they can see; removing content from ManRose cannot retrieve copies already saved by others or by external services.</p>
 <h3>2.4 Messages and Communications</h3>
 <p>When you use messaging features, we process message text, voice-message files, story replies, sender and recipient identifiers, conversation identifiers, delivery/read state and timestamps. Messages are processed to deliver conversations, maintain the service and investigate reports or abuse where appropriate.</p>
@@ -129,7 +130,7 @@
 <h3>2.6 Location and Network Information</h3>
 <ul>
 <li><strong>Approximate IP-derived location:</strong> Where the location-detection feature is available and the required network information is supplied, the backend may process a public IP address through FreeIPAPI to estimate a country, region/state, city and approximate coordinates. This is an estimate and may be inaccurate; it is not a precise GPS reading.</li>
-<li><strong>Location you choose to attach:</strong> If you use a location feature and grant the relevant device permission, ManRose may process a place name and latitude/longitude that you choose to attach to a post, reel or story. Such a location may be visible with that content to its audience.</li>
+<li><strong>Location you choose to attach:</strong> If you use a location feature and grant the relevant device permission, ManRose may process a place name and latitude/longitude that you choose to attach to a post, Mint or story. Such a location may be visible with that content to its audience.</li>
 <li>Network and request information may also be processed by hosting, security and infrastructure providers when the Service handles a request.</li>
 </ul>
 <p>You can manage device location permissions in Android settings. Do not attach a location to content unless you are comfortable sharing it with that content's audience.</p>
@@ -140,7 +141,7 @@
 <p>We use information, as appropriate, to:</p>
 <ul>
 <li>Create, authenticate and maintain accounts.</li>
-<li>Operate profiles, feeds, search, posts, reels, stories and messaging.</li>
+<li>Operate profiles, feeds, search, posts, Mints, stories and messaging.</li>
 <li>Display content and apply public/private visibility settings.</li>
 <li>Record views and interactions and operate collections, watch history, leaderboards, season points and rewards.</li>
 <li>Send notifications you have enabled or requested.</li>
@@ -163,9 +164,10 @@
 <ul>
 <li><strong>Google Firebase / Google services:</strong> Firebase Authentication for account sign-in, Cloud Firestore for application records, Firebase Cloud Messaging for push notifications, and App Check or related Firebase services where enabled.</li>
 <li><strong>Cloudinary:</strong> Hosting and delivery of image-based media such as profile photographs, uploaded photographs and certain thumbnails or other image assets.</li>
-<li><strong>Bunny.net (Bunny Storage):</strong> Storage and delivery of video files used by supported post and reel workflows. Some older or legacy media may have been stored through a different media path.</li>
+<li><strong>Bunny.net (Bunny Storage):</strong> Storage and delivery of video files and separately extracted audio files used by supported post, Mint and audio workflows. Some older or legacy media may have been stored through a different media path.</li>
 <li><strong>Render:</strong> Hosting and operation of ManRose backend APIs, processing tasks and related service logs.</li>
 <li><strong>FreeIPAPI:</strong> Approximate IP geolocation lookup when the location-detection feature is used and the required IP information is available.</li>
+<li><strong>Brevo:</strong> Delivery of service-related emails, such as account or security notices and developer announcements, to the email address associated with an account. ManRose does not use Brevo to access a user’s personal email inbox.</li>
 <li><strong>Jamendo or another catalogue provider:</strong> If music discovery or catalogue features are enabled, search terms, track identifiers or related request information may be processed to return music catalogue results.</li>
 </ul>
 <p>These providers process information under their own service terms, privacy documentation and arrangements with ManRose. Their infrastructure may be located in countries other than yours. We do not control the independent privacy practices of services that you use directly outside ManRose.</p>
@@ -185,8 +187,8 @@
 <hr />
 <h2>9. Data Retention and Deletion of Content</h2>
 <p>We keep information for as long as reasonably necessary to operate the Service, maintain your account, provide features, protect users, investigate reports, resolve disputes and comply with legal obligations. Different categories of information may have different retention periods.</p>
-<h3>9.1 Posts and Reels You Delete</h3>
-<p>In app versions connected to the retention-enabled backend, when you delete a post or reel, ManRose removes it from normal in-app viewing immediately and marks it for deletion. For supported video files stored in Bunny Storage, the current retention process keeps the video object for <strong>15 days from the deletion request</strong> and then schedules it for permanent removal. A scheduled cleanup job checks for expired items hourly. After a successful cleanup, the related post record and its nested Firestore data are removed.</p>
+<h3>9.1 Posts and Mints You Delete</h3>
+<p>In app versions connected to the retention-enabled backend, when you delete a post or Mint, ManRose removes it from normal in-app viewing immediately and marks it for deletion. For supported video files stored in Bunny Storage, the current retention process keeps the video object for <strong>15 days from the deletion request</strong> and then schedules it for permanent removal. A scheduled cleanup job checks for expired items hourly. After a successful cleanup, the related post record and its nested Firestore data are removed.</p>
 <p>A video object may be kept if the same stored object is still referenced by another item, or if ownership checks or a cleanup failure prevent safe deletion. A temporary service failure may delay a purge until a later retry.</p>
 <p><strong>Important media distinction:</strong> The current 15-day automated cleanup covers supported Bunny Storage video objects. It does <strong>not</strong> currently delete Cloudinary-hosted photographs, image files or thumbnails as part of that same automated job. Those image assets may remain with the storage provider until they are removed through a separate process. To request help with an image asset associated with content you deleted, contact us at the email below and include the content link or identifier if available.</p>
 <h3>9.2 Stories</h3>
